@@ -1,5 +1,5 @@
 {
-  "last_eval_utc": "2026-11-27T07:31:15.024Z",
+  "last_eval_utc": "2026-11-30T07:30:28.851Z",
   "architecture": "Azure Cloud Adoption Framework (CAF) Enterprise-Scale",
   "evaluator_version": "3.2.0",
   "guardrails": [
@@ -26,5 +26,5 @@
     }
   ],
   "overall_compliance": "99.4%",
-  "policy_signature": "SHA256:xfjfPw4+7b/7l6QBN/arQ4gdA3bLNcIM3eHV6+8TRfE="
+  "policy_signature": "SHA256:1JrybfRwPCjzC/Fccpx4u44p0HElEn3LKI5vNvbpjLk="
 }
