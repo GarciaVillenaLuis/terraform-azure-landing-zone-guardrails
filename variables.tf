@@ -65,10 +65,10 @@ variable "tags" {
   type        = map(string)
   description = "Mandatory governance metadata tags applied to all Landing Zone assets."
   default = {
-    "Architecture"        = "Azure-CAF-Enterprise-Scale"
-    "ManagedBy"           = "Terraform"
-    "SecurityLevel"       = "MissionCritical"
-    "DataClassification"  = "Restricted"
-    "Owner"               = "Luis Garcia Villena"
+    "Architecture"       = "Azure-CAF-Enterprise-Scale"
+    "ManagedBy"          = "Terraform"
+    "SecurityLevel"      = "MissionCritical"
+    "DataClassification" = "Restricted"
+    "Owner"              = "Luis Garcia Villena"
   }
 }
