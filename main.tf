@@ -19,9 +19,8 @@ terraform {
 provider "azurerm" {
   features {
     key_vault {
-      purge_protection_enabled        = true
+      purge_soft_delete_on_destroy    = false
       recover_soft_deleted_key_vaults = true
-      soft_delete_retention_days      = 90
     }
     resource_group {
       prevent_deletion_if_contains_resources = true
@@ -166,7 +165,7 @@ resource "azurerm_policy_definition" "require_keyvault_audit_logs" {
 # -----------------------------------------------------------------------------
 
 resource "azurerm_management_group_policy_assignment" "assign_deny_storage_public" {
-  name                 = "assign-deny-storage-public"
+  name                 = "deny-storage-public"
   display_name         = "Enforce Deny Public Storage Access on Landing Zones"
   management_group_id  = azurerm_management_group.mg_landing_zones.id
   policy_definition_id = azurerm_policy_definition.deny_storage_public_access.id
@@ -174,7 +173,7 @@ resource "azurerm_management_group_policy_assignment" "assign_deny_storage_publi
 }
 
 resource "azurerm_management_group_policy_assignment" "assign_prohibit_custom_owner" {
-  name                 = "assign-prohibit-owner-grants"
+  name                 = "prohibit-owner-grants"
   display_name         = "Enforce Prohibit Owner Wildcards on Root MG"
   management_group_id  = azurerm_management_group.mg_root_security.id
   policy_definition_id = azurerm_policy_definition.prohibit_custom_owner_roles.id
