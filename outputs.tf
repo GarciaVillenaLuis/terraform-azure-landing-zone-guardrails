@@ -52,10 +52,10 @@ output "baseline_network_security_group_id" {
 output "guardrails_compliance_summary" {
   description = "Summary of active Azure Policy-as-Code guardrail rules deployed."
   value = {
-    framework          = "Azure Cloud Adoption Framework (CAF) Enterprise-Scale"
-    active_guardrails  = 3
-    enforcement_mode   = var.policy_enforcement_mode
-    logging_workspace  = azurerm_log_analytics_workspace.law_central_security.name
-    compliance_target  = "100% Policy Conformity"
+    framework         = "Azure Cloud Adoption Framework (CAF) Enterprise-Scale"
+    active_guardrails = 3
+    enforcement_mode  = var.policy_enforcement_mode
+    logging_workspace = azurerm_log_analytics_workspace.law_central_security.name
+    compliance_target = "100% Policy Conformity"
   }
 }
