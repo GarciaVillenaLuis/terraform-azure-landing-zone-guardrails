@@ -19,12 +19,12 @@ terraform {
 provider "azurerm" {
   features {
     key_vault {
-      purge_protection_enabled                        = true
-      recover_soft_deleted_key_vaults                 = true
-      soft_delete_retention_days                      = 90
+      purge_protection_enabled        = true
+      recover_soft_deleted_key_vaults = true
+      soft_delete_retention_days      = 90
     }
     resource_group {
-      prevent_deletion_if_contains_resources          = true
+      prevent_deletion_if_contains_resources = true
     }
   }
 }
@@ -34,9 +34,9 @@ provider "azurerm" {
 # -----------------------------------------------------------------------------
 
 resource "azurerm_management_group" "mg_root_security" {
-  display_name               = "${var.prefix}-root"
-  name                       = "${var.prefix}-root-mg"
-  subscription_ids           = []
+  display_name     = "${var.prefix}-root"
+  name             = "${var.prefix}-root-mg"
+  subscription_ids = []
 }
 
 resource "azurerm_management_group" "mg_landing_zones" {
@@ -73,7 +73,7 @@ resource "azurerm_policy_definition" "deny_storage_public_access" {
           equals = "Microsoft.Storage/storageAccounts"
         },
         {
-          field  = "Microsoft.Storage/storageAccounts/publicNetworkAccess"
+          field     = "Microsoft.Storage/storageAccounts/publicNetworkAccess"
           notequals = "Disabled"
         }
       ]
@@ -108,7 +108,7 @@ resource "azurerm_policy_definition" "prohibit_custom_owner_roles" {
           equals = "Microsoft.Authorization/roleDefinitions"
         },
         {
-          field  = "Microsoft.Authorization/roleDefinitions/permissions[*].actions[*]"
+          field    = "Microsoft.Authorization/roleDefinitions/permissions[*].actions[*]"
           contains = "*"
         }
       ]
