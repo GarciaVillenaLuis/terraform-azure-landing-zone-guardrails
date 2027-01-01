@@ -8,7 +8,7 @@ Terraform for an Azure landing-zone baseline aligned with the Cloud Adoption
 Framework: management groups, Azure Policy definitions with assignments
 (deny public storage, forbid custom Owner assignments, require Key Vault
 diagnostic logs), a Log Analytics workspace and network security group
-baselines — plus a Python validator that checks the guardrail definitions
+baselines, plus a Python validator that checks the guardrail definitions
 offline.
 
 ## Quick start
@@ -24,13 +24,13 @@ python3 guardrail_validator.py --format table
 
 ## How it works
 
-- `main.tf` / `variables.tf` / `outputs.tf` — the landing-zone resources
+- `main.tf` / `variables.tf` / `outputs.tf`: the landing-zone resources
   (azurerm provider). CI runs `terraform fmt -check`, `init -backend=false`
   and `validate` on every push; no Azure credentials are used in CI.
-- `policies/` — guardrail definitions as JSON; `guardrail_validator.py`
+- `policies/`: guardrail definitions as JSON; `guardrail_validator.py`
   checks them offline and is covered by the test suite.
 
-## Limitations — read before relying on it
+## Limitations: read before relying on it
 
 - `terraform validate` proves the configuration is well-formed, not that a
   `plan`/`apply` against a real subscription will succeed: that needs your
@@ -39,14 +39,14 @@ python3 guardrail_validator.py --format table
   remote backend, modules or environment split are included.
 - Review policy effects (Deny vs Audit) before assigning in production.
 
-## Release notes — v0.1.0 (prepared)
+## Release notes: v0.1.0 (prepared)
 
 First honest baseline: landing-zone guardrails as code, Terraform validation
 in CI, offline policy validator with tests, documented limitations.
 
 ## Author
 
-**Luis García Villena** — Security Transformation Analyst at Accenture, focused on
+**Luis García Villena**, Security Transformation Analyst at Accenture, focused on
 cybersecurity GRC and transformation (ISO 27001, NIST CSF 2.0, DORA, IAM,
 third-party risk and cloud security). [LinkedIn](https://www.linkedin.com/in/luis-garcia-villena/)
 
